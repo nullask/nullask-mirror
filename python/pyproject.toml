@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nullask-mirror"
+version = "0.10.0"
+description = "Calculate a swap price on your device from a fixed set of pools."
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [{ name = "Nullask" }]
+urls = { Repository = "https://github.com/nullask/nullask-mirror" }
+
+[tool.setuptools]
+packages = ["nullask_mirror"]
+
+[tool.setuptools.package-data]
+nullask_mirror = ["spec.json", "py.typed"]
