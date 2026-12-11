@@ -11,7 +11,12 @@
   "bugs": "https://github.com/nullask/nullask-mirror/issues",
   "author": "Nullask",
   "type": "module",
-  "exports": "./src/index.js",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "default": "./src/index.js"
+    }
+  },
   "bin": {
     "nullask-mirror": "src/cli.js"
   },
@@ -22,6 +27,7 @@
     "node": ">=20"
   },
   "scripts": {
+    "sync": "node scripts/sync.mjs",
     "test": "node --test test/*.test.js",
     "test:live": "node --test test/live.js"
   },
@@ -32,8 +38,6 @@
     "uniswap",
     "quote"
   ],
-  "dependencies": {
-    "viem": "2.58.6"
-  },
-  "packageManager": "pnpm@12.16.1"
+  "packageManager": "pnpm@12.16.1",
+  "types": "./src/index.d.ts"
 }
