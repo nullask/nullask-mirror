@@ -1,0 +1,39 @@
+{
+  "name": "nullask-mirror",
+  "version": "0.1.0",
+  "description": "Calculate a swap price on your device from a fixed set of pools. No router sees the pair or the size.",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/nullask/nullask-mirror#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nullask/nullask-mirror.git"
+  },
+  "bugs": "https://github.com/nullask/nullask-mirror/issues",
+  "author": "Nullask",
+  "type": "module",
+  "exports": "./src/index.js",
+  "bin": {
+    "nullask-mirror": "src/cli.js"
+  },
+  "files": [
+    "src"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:live": "node --test test/live.js"
+  },
+  "keywords": [
+    "nullask",
+    "ai-agents",
+    "privacy",
+    "uniswap",
+    "quote"
+  ],
+  "dependencies": {
+    "viem": "2.58.6"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
