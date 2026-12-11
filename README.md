@@ -21,9 +21,14 @@ Set `NULLASK_RPC` to use your own Ethereum RPC.
 
 ## Use it in code
 
-```sh
-npm install github:nullask/nullask-mirror
-```
+| Language | Install |
+|---|---|
+| JavaScript, TypeScript | `npm install github:nullask/nullask-mirror` |
+| Python | `pip install "nullask-mirror @ git+https://github.com/nullask/nullask-mirror@v0.10.0#subdirectory=python"` |
+| Go | `go get github.com/nullask/nullask-mirror/go@v0.10.0` |
+| Rust | `cargo add nullask-mirror --git https://github.com/nullask/nullask-mirror --tag v0.10.0` |
+
+JavaScript and TypeScript:
 
 ```js
 import { quote, readMirror } from "nullask-mirror";
@@ -31,6 +36,37 @@ import { quote, readMirror } from "nullask-mirror";
 const mirror = await readMirror("https://your-rpc.example");
 const { out, route, impact } = quote(mirror, "USDC", "ETH", 40_000n * 10n ** 6n);
 ```
+
+Python:
+
+```python
+from nullask_mirror import quote, read_mirror
+
+mirror = read_mirror("https://your-rpc.example")
+q = quote(mirror, "USDC", "ETH", 40_000 * 10**6)
+print(q.out, q.route, q.impact)
+```
+
+Go:
+
+```go
+import mirror "github.com/nullask/nullask-mirror/go"
+
+m, err := mirror.Read(ctx, "https://your-rpc.example")
+if err != nil {
+	log.Fatal(err)
+}
+q := m.Quote("USDC", "ETH", big.NewInt(40_000_000_000))
+```
+
+Rust:
+
+```rust
+let mirror = nullask_mirror::read_mirror(Some("https://your-rpc.example"))?;
+let q = nullask_mirror::quote(&mirror, "USDC", "ETH", 40_000_000_000);
+```
+
+All languages give the same quote. They use the same test file, `vectors.json`.
 
 Tokens: ETH, USDC, USDT, DAI, WBTC, UNI, LINK, AAVE, PEPE, SHIB.
 
